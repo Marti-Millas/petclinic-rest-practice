@@ -30,6 +30,7 @@ cd spring-petclinic-rest
 docker run -p 9966:9966 springcommunity/spring-petclinic-rest
 ```
 
+
 You can then access petclinic here: [http://localhost:9966/petclinic/](http://localhost:9966/petclinic/)
 
 There is an actuator health check route as well:
