@@ -45,11 +45,22 @@ pipeline {
                 '''
             }
         }
+        stage('API Tests (Newman)') {
+            steps {
+                sh '''
+                    mkdir -p api-tests/reports
+                    newman run api-tests/PetClinic.postman_collection.json \
+                      -e api-tests/Jenkins.postman_environment.json \
+                      -r cli,htmlextra \
+                      --reporter-htmlextra-export api-tests/reports/newman-report.html
+                '''
+            }
+        }
     }
 
     post {
         always {
-            archiveArtifacts artifacts: 'target/site/jacoco/**,backend.log', allowEmptyArchive: true
+            archiveArtifacts artifacts: 'target/site/jacoco/**,backend.log,api-tests/reports/**', allowEmptyArchive: true
         }
     }
 }
