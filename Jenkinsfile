@@ -32,6 +32,8 @@ pipeline {
         stage('Start Backend & Health Check') {
             steps {
                 sh '''
+                    pkill -f 'java -jar target/' || true
+                    sleep 2
                     nohup java -jar target/*.jar > backend.log 2>&1 &
                     for i in $(seq 1 30); do
                         if curl -sf http://localhost:9966/petclinic/actuator/health || curl -sf http://localhost:9966/petclinic/api/owners; then
