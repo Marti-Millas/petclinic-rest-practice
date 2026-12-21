@@ -34,7 +34,7 @@ pipeline {
                 sh '''
                     nohup java -jar target/*.jar > backend.log 2>&1 &
                     for i in $(seq 1 30); do
-                        if curl -sf http://localhost:8080/actuator/health || curl -sf http://localhost:8080/petclinic/api/owners; then
+                        if curl -sf http://localhost:9966/petclinic/actuator/health || curl -sf http://localhost:9966/petclinic/api/owners; then
                             echo "Backend ready"
                             exit 0
                         fi
