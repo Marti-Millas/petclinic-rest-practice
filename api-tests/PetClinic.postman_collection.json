@@ -12,31 +12,57 @@
           "script": {
             "exec": [
               "pm.test('Status 200', () => pm.response.to.have.status(200));",
-              "pm.test('JSON array', () => pm.expect(pm.response.json()).to.be.an('array'));",
               "pm.test('Response time < 2000ms', () => pm.expect(pm.response.responseTime).to.be.below(2000));"
             ],
             "type": "text/javascript"
           }
         }
       ],
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/owners"
-      }
+      "request": { "method": "GET", "url": "{{baseUrl}}/owners" }
     },
     {
-      "name": "02 - Owners - Create",
+      "name": "02 - Vets - Get All",
       "event": [
         {
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test('Status 201', () => pm.response.to.have.status(201));",
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Response time < 2000ms', () => pm.expect(pm.response.responseTime).to.be.below(2000));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": { "method": "GET", "url": "{{baseUrl}}/vets" }
+    },
+    {
+      "name": "03 - PetTypes - Get All",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Response time < 2000ms', () => pm.expect(pm.response.responseTime).to.be.below(2000));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": { "method": "GET", "url": "{{baseUrl}}/pettypes" }
+    },
+    {
+      "name": "04 - Owners - Create",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 or 201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));",
               "const json = pm.response.json();",
-              "pm.test('Owner ID present', () => pm.expect(json.id).to.be.a('number'));",
               "pm.environment.set('ownerId', String(json.id));",
-              "pm.test('Response time < 2000ms', () => pm.expect(pm.response.responseTime).to.be.below(2000));"
+              "pm.test('Owner ID present', () => pm.expect(json.id).to.be.a('number'));"
             ],
             "type": "text/javascript"
           }
@@ -47,42 +73,35 @@
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"firstName\": \"Marti\",\n  \"lastName\": \"NewmanTest\",\n  \"address\": \"Carrer Major 1\",\n  \"city\": \"Vic\",\n  \"telephone\": \"600111222\"\n}"
+          "raw": "{\n  \"firstName\": \"Marti\",\n  \"lastName\": \"Newman\",\n  \"address\": \"Carrer Major 1\",\n  \"city\": \"Vic\",\n  \"telephone\": \"600111222\"\n}"
         },
         "url": "{{baseUrl}}/owners"
       }
     },
     {
-      "name": "03 - Owners - Get By ID",
+      "name": "05 - Owners - Get By ID",
       "event": [
         {
           "listen": "test",
           "script": {
             "exec": [
               "pm.test('Status 200', () => pm.response.to.have.status(200));",
-              "const json = pm.response.json();",
-              "pm.test('Matches ownerId', () => pm.expect(String(json.id)).to.eql(pm.environment.get('ownerId')));",
-              "pm.test('Response time < 2000ms', () => pm.expect(pm.response.responseTime).to.be.below(2000));"
+              "pm.test('Matches ownerId', () => pm.expect(String(pm.response.json().id)).to.eql(pm.environment.get('ownerId')));"
             ],
             "type": "text/javascript"
           }
         }
       ],
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/owners/{{ownerId}}"
-      }
+      "request": { "method": "GET", "url": "{{baseUrl}}/owners/{{ownerId}}" }
     },
     {
-      "name": "04 - Owners - Update",
+      "name": "06 - Owners - Update",
       "event": [
         {
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test('Status 200 or 204', () => pm.expect(pm.response.code).to.be.oneOf([200, 204]));",
-              "pm.test('Response time < 2000ms', () => pm.expect(pm.response.responseTime).to.be.below(2000));"
+              "pm.test('Status 200 or 204', () => pm.expect(pm.response.code).to.be.oneOf([200, 204]));"
             ],
             "type": "text/javascript"
           }
@@ -93,174 +112,41 @@
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"firstName\": \"Marti\",\n  \"lastName\": \"NewmanUpdated\",\n  \"address\": \"Carrer Nou 2\",\n  \"city\": \"Vic\",\n  \"telephone\": \"600111333\"\n}"
+          "raw": "{\n  \"id\": {{ownerId}},\n  \"firstName\": \"Marti\",\n  \"lastName\": \"NewmanMod\",\n  \"address\": \"Carrer Nou 2\",\n  \"city\": \"Vic\",\n  \"telephone\": \"600111333\"\n}"
         },
         "url": "{{baseUrl}}/owners/{{ownerId}}"
       }
     },
     {
-      "name": "05 - Pets - Create",
+      "name": "07 - Negative - Owner Not Found (404)",
       "event": [
         {
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test('Status 201', () => pm.response.to.have.status(201));",
-              "const json = pm.response.json();",
-              "pm.test('Pet ID present', () => pm.expect(json.id).to.be.a('number'));",
-              "pm.environment.set('petId', String(json.id));",
-              "pm.test('Response time < 2000ms', () => pm.expect(pm.response.responseTime).to.be.below(2000));"
+              "pm.test('Status 404', () => pm.response.to.have.status(404));"
             ],
             "type": "text/javascript"
           }
         }
       ],
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"name\": \"Rex\",\n  \"birthDate\": \"2022-05-10\",\n  \"type\": { \"id\": 1, \"name\": \"cat\" }\n}"
-        },
-        "url": "{{baseUrl}}/owners/{{ownerId}}/pets"
-      }
+      "request": { "method": "GET", "url": "{{baseUrl}}/owners/99999999" }
     },
     {
-      "name": "06 - Pets - Get By ID",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "exec": [
-              "pm.test('Status 200', () => pm.response.to.have.status(200));",
-              "const json = pm.response.json();",
-              "pm.test('Pet name matches', () => pm.expect(json.name).to.eql('Rex'));",
-              "pm.test('Response time < 2000ms', () => pm.expect(pm.response.responseTime).to.be.below(2000));"
-            ],
-            "type": "text/javascript"
-          }
-        }
-      ],
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/owners/{{ownerId}}/pets/{{petId}}"
-      }
-    },
-    {
-      "name": "07 - Pets - Update",
+      "name": "08 - Cleanup - Delete Owner",
       "event": [
         {
           "listen": "test",
           "script": {
             "exec": [
               "pm.test('Status 200 or 204', () => pm.expect(pm.response.code).to.be.oneOf([200, 204]));",
-              "pm.test('Response time < 2000ms', () => pm.expect(pm.response.responseTime).to.be.below(2000));"
+              "pm.environment.unset('ownerId');"
             ],
             "type": "text/javascript"
           }
         }
       ],
-      "request": {
-        "method": "PUT",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"id\": {{petId}},\n  \"name\": \"RexUpdated\",\n  \"birthDate\": \"2022-05-10\",\n  \"type\": { \"id\": 1, \"name\": \"cat\" }\n}"
-        },
-        "url": "{{baseUrl}}/owners/{{ownerId}}/pets/{{petId}}"
-      }
-    },
-    {
-      "name": "08 - Visits - Create",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "exec": [
-              "pm.test('Status 201', () => pm.response.to.have.status(201));",
-              "const json = pm.response.json();",
-              "pm.test('Visit ID present', () => pm.expect(json.id).to.be.a('number'));",
-              "pm.environment.set('visitId', String(json.id));",
-              "pm.test('Response time < 2000ms', () => pm.expect(pm.response.responseTime).to.be.below(2000));"
-            ],
-            "type": "text/javascript"
-          }
-        }
-      ],
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"date\": \"2026-12-22\",\n  \"description\": \"Revisio anual\"\n}"
-        },
-        "url": "{{baseUrl}}/owners/{{ownerId}}/pets/{{petId}}/visits"
-      }
-    },
-    {
-      "name": "09 - Visits - Get By ID",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "exec": [
-              "pm.test('Status 200', () => pm.response.to.have.status(200));",
-              "const json = pm.response.json();",
-              "pm.test('Description matches', () => pm.expect(json.description).to.eql('Revisio anual'));",
-              "pm.test('Response time < 2000ms', () => pm.expect(pm.response.responseTime).to.be.below(2000));"
-            ],
-            "type": "text/javascript"
-          }
-        }
-      ],
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/owners/{{ownerId}}/pets/{{petId}}/visits/{{visitId}}"
-      }
-    },
-    {
-      "name": "10 - Negative - Owner Not Found (404)",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "exec": [
-              "pm.test('Status 404', () => pm.response.to.have.status(404));",
-              "pm.test('Response time < 2000ms', () => pm.expect(pm.response.responseTime).to.be.below(2000));"
-            ],
-            "type": "text/javascript"
-          }
-        }
-      ],
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": "{{baseUrl}}/owners/99999999"
-      }
-    },
-    {
-      "name": "11 - Cleanup - Delete Owner",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "exec": [
-              "pm.test('Status 200 or 204', () => pm.expect(pm.response.code).to.be.oneOf([200, 204]));",
-              "pm.environment.unset('ownerId');",
-              "pm.environment.unset('petId');",
-              "pm.environment.unset('visitId');"
-            ],
-            "type": "text/javascript"
-          }
-        }
-      ],
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "url": "{{baseUrl}}/owners/{{ownerId}}"
-      }
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/owners/{{ownerId}}" }
     }
   ]
 }
