@@ -32,7 +32,7 @@ pipeline {
         stage('Start Backend & Health Check') {
             steps {
                 sh '''
-                    pkill -f 'java -jar target/' || true
+                    fuser -k 9966/tcp 2>/dev/null || true
                     sleep 2
                     nohup java -jar target/*.jar > backend.log 2>&1 &
                     for i in $(seq 1 30); do
