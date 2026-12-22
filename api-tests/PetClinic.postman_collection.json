@@ -1,4 +1,4 @@
-{
+﻿{
   "info": {
     "name": "PetClinic REST API - QE",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
@@ -51,7 +51,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"firstName\": \"Marti\",\n  \"lastName\": \"NewmanTest\",\n  \"address\": \"Carrer Major 1\",\n  \"city\": \"Vic\",\n  \"telephone\": \"600111222\"\n}",
+          "raw": "{\n  \"firstName\": \"Marti\",\n  \"lastName\": \"NewmanTest\",\n  \"address\": \"Carrer Major 1\",\n  \"city\": \"Vic\",\n  \"telephone\": \"6001112220\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -106,7 +106,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"id\": {{ownerId}},\n  \"firstName\": \"Marti\",\n  \"lastName\": \"NewmanUpdated\",\n  \"address\": \"Carrer Nou 2\",\n  \"city\": \"Vic\",\n  \"telephone\": \"600111333\"\n}",
+          "raw": "{\n  \"id\": {{ownerId}},\n  \"firstName\": \"Marti\",\n  \"lastName\": \"NewmanUpdated\",\n  \"address\": \"Carrer Nou 2\",\n  \"city\": \"Vic\",\n  \"telephone\": \"6001113330\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -142,7 +142,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"name\": \"Rex\",\n  \"birthDate\": \"2022-05-10\",\n  \"type\": { \"id\": 1, \"name\": \"cat\" }\n}",
+          "raw": "{\n  \"name\": \"Rex\",\n  \"birthDate\": \"2022-05-10\",\n  \"type\": { \"id\": 5, \"name\": \"bird\" }\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -197,7 +197,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"id\": {{petId}},\n  \"name\": \"RexUpdated\",\n  \"birthDate\": \"2022-05-10\",\n  \"type\": { \"id\": 1, \"name\": \"cat\" }\n}",
+          "raw": "{\n  \"id\": {{petId}},\n  \"name\": \"RexUpdated\",\n  \"birthDate\": \"2022-05-10\",\n  \"type\": { \"id\": 5, \"name\": \"bird\" }\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -262,7 +262,7 @@
       "request": {
         "method": "GET",
         "header": [{ "key": "Accept", "value": "application/json" }],
-        "url": "{{baseUrl}}/owners/{{ownerId}}/pets/{{petId}}/visits/{{visitId}}"
+        "url": "{{baseUrl}}/visits/{{visitId}}"
       }
     },
     {
