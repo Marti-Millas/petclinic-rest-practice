@@ -336,7 +336,6 @@
                             <goal>report</goal>
                         </goals>
                         <configuration>
-                            <!-- Pon a true si quieres un único informe agregado en proyectos multimódulo -->
                             <aggregate>true</aggregate>
                         </configuration>
                     </execution>
@@ -467,6 +466,31 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-site-plugin</artifactId>
                 <version>${maven.site-plugin.version}</version>
+            </plugin>
+
+            <plugin>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
+                <version>1.17.4</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.pitest</groupId>
+                        <artifactId>pitest-junit5-plugin</artifactId>
+                        <version>1.2.2</version>
+                    </dependency>
+                </dependencies>
+                <configuration>
+                    <targetClasses>
+                        <param>org.springframework.samples.petclinic.mapper.*</param>
+                    </targetClasses>
+                    <targetTests>
+                        <param>org.springframework.samples.petclinic.mapper.*</param>
+                    </targetTests>
+                    <outputFormats>
+                        <param>HTML</param>
+                        <param>CSV</param>
+                    </outputFormats>
+                </configuration>
             </plugin>
         </plugins>
     </build>
